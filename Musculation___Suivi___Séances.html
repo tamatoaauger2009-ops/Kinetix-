@@ -1,0 +1,2971 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-accent="green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Musculation" />
+  <meta name="theme-color" content="#000000" />
+  <title>Musculation — Suivi &amp; Séances</title>
+
+  <!-- Emerald green icon data URI for PWA / browser tab -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23051309'/%3E%3Crect x='22' y='44' width='14' height='40' rx='6' fill='%2322c55e'/%3E%3Crect x='92' y='44' width='14' height='40' rx='6' fill='%2322c55e'/%3E%3Crect x='38' y='36' width='12' height='56' rx='5' fill='%234ade80'/%3E%3Crect x='78' y='36' width='12' height='56' rx='5' fill='%234ade80'/%3E%3Crect x='50' y='58' width='28' height='12' rx='4' fill='%23bbf7d0'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23051309'/%3E%3Crect x='30' y='62' width='20' height='56' rx='8' fill='%2322c55e'/%3E%3Crect x='130' y='62' width='20' height='56' rx='8' fill='%2322c55e'/%3E%3Crect x='54' y='50' width='16' height='80' rx='7' fill='%234ade80'/%3E%3Crect x='110' y='50' width='16' height='80' rx='7' fill='%234ade80'/%3E%3Crect x='70' y='82' width='40' height='16' rx='6' fill='%23bbf7d0'/%3E%3C/svg%3E"
+  />
+
+  <style>
+    /* Design tokens: OLED Dark, Liquid Glass, and Light themes */
+    :root {
+      --bg: #000000;
+      --card: #0c0c0e;
+      --card-border: #1d1d24;
+      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --text: #f5f5f7;
+      --muted: #8e8e98;
+      --subtle: #686873;
+      --sub-weight: #b4b4be;
+      --divider: #19191f;
+
+      --accent: #22c55e;
+      --accent-hover: #4ade80;
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --accent-border: rgba(34, 197, 94, 0.38);
+      --accent-text-on-solid: #041309;
+
+      --surface-btn: #121217;
+      --surface-btn-border: #24242d;
+      --surface-btn-text: #e2e2ea;
+      --milestone-bg: #121217;
+      --milestone-border: #23232c;
+      --track-bg: #18181f;
+
+      --toast-bg: rgba(18, 18, 24, 0.92);
+      --toast-border: rgba(255, 255, 255, 0.14);
+      --toast-text: #f5f5f7;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.52, 0.64, 1);
+      --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --card-border: rgba(15, 23, 42, 0.08);
+      --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      --text: #111115;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --sub-weight: #3f3f46;
+      --divider: rgba(15, 23, 42, 0.08);
+
+      --surface-btn: #f4f4f7;
+      --surface-btn-border: rgba(15, 23, 42, 0.11);
+      --surface-btn-text: #18181b;
+      --milestone-bg: #f7f7fa;
+      --milestone-border: rgba(15, 23, 42, 0.1);
+      --track-bg: rgba(15, 23, 42, 0.09);
+
+      --toast-bg: rgba(255, 255, 255, 0.94);
+      --toast-border: rgba(15, 23, 42, 0.12);
+      --toast-text: #111115;
+    }
+
+    html[data-theme="glass"] {
+      --bg: #050508;
+      --card: rgba(24, 24, 32, 0.56);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --card-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #b4b4c2;
+      --subtle: #8b8b9c;
+      --sub-weight: #d0d0dc;
+      --divider: rgba(255, 255, 255, 0.11);
+
+      --surface-btn: rgba(255, 255, 255, 0.09);
+      --surface-btn-border: rgba(255, 255, 255, 0.16);
+      --surface-btn-text: #f8fafc;
+      --milestone-bg: rgba(255, 255, 255, 0.06);
+      --milestone-border: rgba(255, 255, 255, 0.14);
+      --track-bg: rgba(255, 255, 255, 0.12);
+
+      --toast-bg: rgba(22, 24, 34, 0.88);
+      --toast-border: rgba(255, 255, 255, 0.18);
+      --toast-text: #f8fafc;
+    }
+
+    html[data-accent="green"] {
+      --accent: #22c55e;
+      --accent-hover: #4ade80;
+      --accent-soft: rgba(34, 197, 94, 0.16);
+      --accent-border: rgba(34, 197, 94, 0.4);
+      --accent-text-on-solid: #041309;
+    }
+
+    html[data-accent="blue"] {
+      --accent: #0a84ff;
+      --accent-hover: #389bff;
+      --accent-soft: rgba(10, 132, 255, 0.16);
+      --accent-border: rgba(10, 132, 255, 0.42);
+      --accent-text-on-solid: #ffffff;
+    }
+
+    html[data-accent="orange"] {
+      --accent: #ff9f0a;
+      --accent-hover: #ffb340;
+      --accent-soft: rgba(255, 159, 10, 0.16);
+      --accent-border: rgba(255, 159, 10, 0.42);
+      --accent-text-on-solid: #1b1000;
+    }
+
+    html[data-accent="purple"] {
+      --accent: #bf5af2;
+      --accent-hover: #cf7ff7;
+      --accent-soft: rgba(191, 90, 242, 0.16);
+      --accent-border: rgba(191, 90, 242, 0.42);
+      --accent-text-on-solid: #ffffff;
+    }
+
+    html[data-accent="pink"] {
+      --accent: #ff375f;
+      --accent-hover: #ff6482;
+      --accent-soft: rgba(255, 55, 95, 0.16);
+      --accent-border: rgba(255, 55, 95, 0.42);
+      --accent-text-on-solid: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+    }
+
+    .glass-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s var(--ease-out);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(10, 132, 255, 0.24), transparent 46%),
+        radial-gradient(circle at 85% 24%, rgba(191, 90, 242, 0.22), transparent 48%),
+        radial-gradient(circle at 50% 88%, var(--accent-soft), transparent 56%),
+        linear-gradient(160deg, #080a10 0%, #050508 55%, #0a0c14 100%);
+      animation: glassDrift 14s ease-in-out infinite alternate;
+    }
+
+    html[data-theme="glass"] .glass-backdrop {
+      opacity: 1;
+    }
+
+    @keyframes glassDrift {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.04) translate3d(-1.5%, 1.2%, 0); }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 16px calc(108px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 0 12px;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid var(--divider);
+      transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+    }
+
+    html[data-theme="light"] .topbar {
+      background: rgba(242, 242, 247, 0.88);
+    }
+
+    html[data-theme="glass"] .topbar {
+      background: rgba(10, 12, 18, 0.62);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-btn);
+      border: 1px solid var(--surface-btn-border);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-spring), border-color 0.22s, background-color 0.25s;
+    }
+
+    .back-btn:active {
+      transform: scale(0.92);
+    }
+
+    .title-wrap {
+      min-width: 0;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .save-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      opacity: 0.75;
+      flex-shrink: 0;
+      transition: transform 0.26s var(--ease-spring), opacity 0.26s;
+    }
+
+    .subtitle.just-saved .save-dot {
+      opacity: 1;
+      transform: scale(1.4);
+    }
+
+    .subtitle.just-saved #save-status-text {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--surface-btn);
+      border: 1px solid var(--surface-btn-border);
+      color: var(--surface-btn-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), border-color 0.22s, color 0.22s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--surface-btn);
+      border: 1px solid var(--surface-btn-border);
+      color: var(--surface-btn-text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), border-color 0.22s, color 0.22s;
+    }
+
+    .reset-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Sub-filters strictly inside Haut du corps */
+    .subfilter-wrap {
+      margin-top: 11px;
+      display: none;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.28s var(--ease-out), transform 0.34s var(--ease-spring);
+    }
+
+    .subfilter-wrap.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--surface-btn-border);
+      background: var(--surface-btn);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), background-color 0.24s, color 0.24s, border-color 0.24s;
+    }
+
+    .filter-chip:active {
+      transform: scale(0.92);
+    }
+
+    .filter-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Summary Bar */
+    .summary-card {
+      position: relative;
+      overflow: hidden;
+      margin: 16px 0;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+    }
+
+    html[data-theme="glass"] .summary-card,
+    html[data-theme="glass"] .category-card,
+    html[data-theme="glass"] .exercise-card,
+    html[data-theme="glass"] .panel-card,
+    html[data-theme="glass"] .save-section-box,
+    html[data-theme="glass"] .meal-card {
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .summary-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .summary-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.32s var(--ease-spring);
+    }
+
+    .summary-value.bump {
+      animation: bumpVal 0.42s var(--ease-spring);
+    }
+
+    @keyframes bumpVal {
+      0% { transform: scale(0.92); opacity: 0.5; }
+      60% { transform: scale(1.07); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .progress-track {
+      margin-top: 12px;
+      height: 6px;
+      width: 100%;
+      background: var(--track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.55s var(--ease-sheet), background-color 0.3s;
+    }
+
+    .view-enter {
+      animation: viewEnter 0.42s var(--ease-out) both;
+    }
+
+    @keyframes viewEnter {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Home: 4 category cards */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 16px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      animation: cardSpringIn 0.46s var(--ease-spring) both;
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .category-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .category-card:active {
+      transform: scale(0.94);
+    }
+
+    @keyframes cardSpringIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .cat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cat-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .cat-desc {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Overview below categories on Home */
+    .overview-stack {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .pill-action {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .pill-action:active {
+      transform: scale(0.92);
+    }
+
+    .stats-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--milestone-bg);
+      border: 1px solid var(--milestone-border);
+    }
+
+    .stat-box-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-box-val {
+      display: block;
+      margin-top: 3px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .persisted-banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .persisted-pill {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Exercise Cards */
+    .exercises-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .exercise-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--card-shadow);
+      animation: cardSpringIn 0.44s var(--ease-spring) both;
+      transition: border-color 0.25s, transform 0.24s var(--ease-spring), background-color 0.35s;
+    }
+
+    .exercise-card.pulse {
+      border-color: var(--accent);
+      animation: cardPulse 0.55s var(--ease-spring);
+    }
+
+    @keyframes cardPulse {
+      0% { transform: scale(0.98); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+
+    .ex-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ex-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .ex-group {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .ex-badge {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .ex-weight-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .weight-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .weight-kg {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weight-lbs {
+      font-size: 14px;
+      color: var(--sub-weight);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ex-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--surface-btn);
+      border: 1px solid var(--surface-btn-border);
+      color: var(--surface-btn-text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.2s var(--ease-spring), border-color 0.22s, color 0.22s;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.9);
+    }
+
+    .chip-btn.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--divider);
+      margin: 15px 0 13px;
+    }
+
+    .presets-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .presets-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .presets-step {
+      font-size: 11px;
+      color: var(--subtle);
+    }
+
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .preset-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 11px 6px;
+      border-radius: 14px;
+      background: var(--milestone-bg);
+      border: 1px solid var(--milestone-border);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), background-color 0.22s, border-color 0.22s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .preset-btn:active {
+      transform: scale(0.93);
+    }
+
+    .preset-kg {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preset-lbs {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bottom Category Save Button */
+    .save-section-box {
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .save-section-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text-on-solid);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.22s var(--ease-spring), background-color 0.22s;
+    }
+
+    .save-section-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .save-section-btn:active {
+      transform: scale(0.96);
+    }
+
+    .save-section-note {
+      margin: 8px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Progression & Snapshots */
+    .prog-list, .snap-list, .log-list, .meals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prog-row {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 15px 16px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prog-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .prog-sub {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .prog-val {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .prog-kg {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prog-lbs {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .snap-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--milestone-bg);
+      border: 1px solid var(--milestone-border);
+    }
+
+    .restore-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .restore-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Suivi Personnel */
+    .form-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .num-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--surface-btn-border);
+      background: var(--milestone-bg);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .num-input:focus {
+      border-color: var(--accent);
+    }
+
+    .primary-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 15px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text-on-solid);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), background-color 0.22s;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.96);
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: var(--milestone-bg);
+      border: 1px solid var(--milestone-border);
+      font-size: 13px;
+    }
+
+    /* Alimentation + SVG Meal Art */
+    .meal-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: var(--card-shadow);
+      animation: cardSpringIn 0.44s var(--ease-spring) both;
+    }
+
+    .meal-art-box {
+      width: 100%;
+      height: 118px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--milestone-border);
+      background: var(--milestone-bg);
+    }
+
+    .meal-art-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .meal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .meal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .meal-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      flex-shrink: 0;
+    }
+
+    .meal-macros {
+      margin: 6px 0 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meal-sub {
+      margin: 10px 0 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .meal-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--sub-weight);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 40;
+      width: calc(100% - 24px);
+      max-width: 520px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: 6px;
+      border-radius: 24px;
+      background: rgba(14, 14, 20, 0.92);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), var(--card-shadow);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+    }
+
+    html[data-theme="light"] .bottom-nav {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    html[data-theme="glass"] .bottom-nav {
+      background: rgba(18, 20, 28, 0.66);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 4px;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 0;
+      transition: transform 0.24s var(--ease-spring), color 0.22s, background-color 0.24s, border-color 0.24s;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.92);
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+
+    .nav-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      transform: translate(-50%, 14px) scale(0.95);
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      border: 1px solid var(--toast-border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: opacity 0.24s var(--ease-out), transform 0.34s var(--ease-spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      max-height: 84dvh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 20px;
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      animation: modalPop 0.34s var(--ease-sheet) both;
+    }
+
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.93) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .reset-sec-title {
+      margin: 12px 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .reset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reset-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--milestone-bg);
+      border: 1px solid var(--milestone-border);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .reset-meta {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .theme-btn {
+      padding: 10px 8px;
+      border-radius: 13px;
+      border: 1px solid var(--surface-btn-border);
+      background: var(--surface-btn);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .accent-grid {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .accent-btn {
+      flex: 1;
+      height: 36px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: var(--surface-btn);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .accent-btn.active {
+      border-color: var(--text);
+    }
+
+    .accent-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+    }
+
+    .modal-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-ghost {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--surface-btn-border);
+      background: var(--surface-btn);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-solid {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text-on-solid);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-backdrop" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand-left">
+          <button id="back-home-btn" class="back-btn" type="button" style="display:none;" aria-label="Retour à l'accueil">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Accueil</span>
+          </button>
+          <div class="title-wrap">
+            <h1 id="top-title" class="title">Musculation</h1>
+            <p id="save-status" class="subtitle" aria-live="polite">
+              <span class="save-dot" aria-hidden="true"></span>
+              <span id="save-status-text">Auto-sauvegarde active</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="settings-open-btn" class="icon-btn" type="button" aria-label="Thème et couleurs">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <button id="reset-open-btn" class="reset-btn" type="button" aria-label="Réinitialiser">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Réinitialiser</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-filters strictly inside Haut du corps -->
+      <div id="upper-subfilters" class="subfilter-wrap">
+        <div id="upper-subfilter-bar" class="filter-scroll" role="tablist" aria-label="Sous-groupes Haut du corps"></div>
+      </div>
+    </header>
+
+    <section class="summary-card" aria-label="Résumé">
+      <div class="summary-top">
+        <span id="summary-label" class="summary-label">Charge totale</span>
+        <span id="summary-value" class="summary-value">0 kg</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <main id="main-content"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <button type="button" class="nav-btn active" data-tab="accueil" aria-label="Accueil">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5 9.5V20h14V9.5"></path>
+      </svg>
+      <span class="nav-label">Accueil</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="progression" aria-label="Progression">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+        <polyline points="16 7 22 7 22 13"></polyline>
+      </svg>
+      <span class="nav-label">Progression</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="suivi" aria-label="Suivi">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"></path>
+      </svg>
+      <span class="nav-label">Suivi</span>
+    </button>
+
+    <button type="button" class="nav-btn" data-tab="alimentation" aria-label="Alimentation">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+        <path d="M7 2v20"></path>
+        <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+      </svg>
+      <span class="nav-label">Alimentation</span>
+    </button>
+  </nav>
+
+  <!-- Selective Reset Modal -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-card">
+      <h2 id="reset-title" class="modal-title">Réinitialisation sélective</h2>
+      <p class="modal-desc">Choisis les catégories, instantanés d'historique ou mesures à réinitialiser.</p>
+      <div id="reset-options"></div>
+      <div class="modal-footer">
+        <button id="reset-cancel-btn" class="btn-ghost" type="button">Annuler</button>
+        <button id="reset-confirm-btn" class="btn-solid" type="button">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <h2 id="settings-title" class="modal-title">Apparence &amp; Accentuation</h2>
+      <p class="modal-desc">Personnalise le thème et la couleur de l'application.</p>
+
+      <div class="reset-sec-title">Thème</div>
+      <div class="theme-grid">
+        <button type="button" class="theme-btn" data-theme="dark">OLED Sombre</button>
+        <button type="button" class="theme-btn" data-theme="glass">Liquid Glass</button>
+        <button type="button" class="theme-btn" data-theme="light">Clair</button>
+      </div>
+
+      <div class="reset-sec-title">Couleur</div>
+      <div class="accent-grid">
+        <button type="button" class="accent-btn" data-accent="green" aria-label="Vert">
+          <span class="accent-swatch" style="background:#22c55e;"></span>
+        </button>
+        <button type="button" class="accent-btn" data-accent="blue" aria-label="Bleu">
+          <span class="accent-swatch" style="background:#0a84ff;"></span>
+        </button>
+        <button type="button" class="accent-btn" data-accent="orange" aria-label="Orange">
+          <span class="accent-swatch" style="background:#ff9f0a;"></span>
+        </button>
+        <button type="button" class="accent-btn" data-accent="purple" aria-label="Violet">
+          <span class="accent-swatch" style="background:#bf5af2;"></span>
+        </button>
+        <button type="button" class="accent-btn" data-accent="pink" aria-label="Rose">
+          <span class="accent-swatch" style="background:#ff375f;"></span>
+        </button>
+      </div>
+
+      <div class="modal-footer">
+        <button id="settings-close-btn" class="btn-solid" type="button">Terminé</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'musculation_tracker_v8';
+      var LBS_TO_KG = 0.45359237;
+      var TEN_LBS_KG = Math.round(10 * LBS_TO_KG); // 5 kg (~10 lbs)
+
+      var CATEGORIES = [
+        {
+          id: 'haut-du-corps',
+          label: 'Haut du corps',
+          desc: 'Pectoraux, Épaules, Biceps, Triceps'
+        },
+        {
+          id: 'dos',
+          label: 'Dos',
+          desc: 'Tirage vertical, Rowing, Pull-over'
+        },
+        {
+          id: 'jambes',
+          label: 'Jambes',
+          desc: 'Extensions, Flexions, Abduction, Presse'
+        },
+        {
+          id: 'abdos',
+          label: 'Abdos',
+          desc: 'Crunch, VKR, Rotations • paliers 10 lbs'
+        }
+      ];
+
+      var UPPER_SUBGROUPS = ['Tout', 'Pectoraux', 'Épaules', 'Biceps', 'Triceps'];
+
+      // Styled SVG meal illustrations matching the app aesthetic
+      function mealIllustrationSvg(mealId) {
+        if (mealId === 'muscle-poulet-riz') {
+          return (
+            '<svg viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration bol poulet riz basmati avocat">' +
+              '<rect width="400" height="120" fill="#121715"/>' +
+              '<circle cx="72" cy="60" r="38" fill="#1b2620" stroke="#22c55e" stroke-opacity="0.35"/>' +
+              '<path d="M46 66c0-14 11-24 26-24s26 10 26 24c0 12-11 20-26 20s-26-8-26-20Z" fill="#f8fafc"/>' +
+              '<ellipse cx="64" cy="57" rx="11" ry="7" fill="#eab308"/>' +
+              '<circle cx="84" cy="56" r="8" fill="#22c55e"/>' +
+              '<circle cx="75" cy="70" r="7" fill="#4ade80"/>' +
+              '<rect x="130" y="34" width="235" height="52" rx="14" fill="#0d1115" stroke="#22c55e" stroke-opacity="0.24"/>' +
+              '<text x="148" y="56" fill="#22c55e" font-family="-apple-system,sans-serif" font-size="12" font-weight="700">PRISE DE MUSCLE • REPAS COMPLET</text>' +
+              '<text x="148" y="75" fill="#d4d4dc" font-family="-apple-system,sans-serif" font-size="12">Poulet 180g • Riz 90g • Avocat</text>' +
+            '</svg>'
+          );
+        }
+        if (mealId === 'muscle-avoine-skyr') {
+          return (
+            '<svg viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration porridge avoine skyr banane">' +
+              '<rect width="400" height="120" fill="#14131c"/>' +
+              '<circle cx="72" cy="60" r="38" fill="#221e33" stroke="#a855f7" stroke-opacity="0.35"/>' +
+              '<ellipse cx="72" cy="64" rx="26" ry="18" fill="#e2e8f0"/>' +
+              '<ellipse cx="72" cy="59" rx="20" ry="11" fill="#fde68a"/>' +
+              '<path d="M58 55c6-7 16-7 22 0" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>' +
+              '<rect x="130" y="34" width="235" height="52" rx="14" fill="#0d1115" stroke="#a855f7" stroke-opacity="0.25"/>' +
+              '<text x="148" y="56" fill="#c084fc" font-family="-apple-system,sans-serif" font-size="12" font-weight="700">ÉNERGIE &amp; PROTÉINES</text>' +
+              '<text x="148" y="75" fill="#d4d4dc" font-family="-apple-system,sans-serif" font-size="12">Avoine 80g • Skyr 250g • Banane</text>' +
+            '</svg>'
+          );
+        }
+        if (mealId === 'seche-saumon-patate') {
+          return (
+            '<svg viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration saumon patate douce épinards">' +
+              '<rect width="400" height="120" fill="#10181b"/>' +
+              '<circle cx="72" cy="60" r="38" fill="#17282e" stroke="#38bdf8" stroke-opacity="0.35"/>' +
+              '<path d="M46 63c8-14 34-14 48 0-12 13-38 13-48 0Z" fill="#fb7185"/>' +
+              '<circle cx="62" cy="72" r="8" fill="#22c55e"/>' +
+              '<circle cx="84" cy="72" r="7" fill="#f97316"/>' +
+              '<rect x="130" y="34" width="235" height="52" rx="14" fill="#0d1115" stroke="#38bdf8" stroke-opacity="0.25"/>' +
+              '<text x="148" y="56" fill="#38bdf8" font-family="-apple-system,sans-serif" font-size="12" font-weight="700">SÈCHE SAINE • HAUTE SATIÉTÉ</text>' +
+              '<text x="148" y="75" fill="#d4d4dc" font-family="-apple-system,sans-serif" font-size="12">Poisson 150g • Patate douce • Épinards</text>' +
+            '</svg>'
+          );
+        }
+        return (
+          '<svg viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration poêlée œufs courgette pain complet">' +
+            '<rect width="400" height="120" fill="#181511"/>' +
+            '<circle cx="72" cy="60" r="38" fill="#292218" stroke="#f59e0b" stroke-opacity="0.35"/>' +
+            '<circle cx="64" cy="58" r="14" fill="#f8fafc"/>' +
+            '<circle cx="64" cy="58" r="6" fill="#facc15"/>' +
+            '<circle cx="84" cy="65" r="9" fill="#22c55e"/>' +
+            '<rect x="130" y="34" width="235" height="52" rx="14" fill="#0d1115" stroke="#f59e0b" stroke-opacity="0.25"/>' +
+            '<text x="148" y="56" fill="#fbbf24" font-family="-apple-system,sans-serif" font-size="12" font-weight="700">LÉGER &amp; PROTÉINÉ</text>' +
+            '<text x="148" y="75" fill="#d4d4dc" font-family="-apple-system,sans-serif" font-size="12">Œufs • Courgette • Pain complet</text>' +
+          '</svg>'
+        );
+      }
+
+      var MEALS = [
+        {
+          id: 'muscle-poulet-riz',
+          goal: 'Prise de muscle',
+          title: 'Bol Poulet, Riz Basmati & Avocat',
+          macros: '≈ 650 kcal • 48g protéines • 70g glucides • 18g lipides',
+          ingredients: [
+            '180 g de blanc de poulet ou dinde',
+            '90 g de riz basmati cru (pesé avant cuisson)',
+            '1/2 avocat + brocolis vapeur',
+            '1 c. à café d’huile d’olive, citron, épices douces'
+          ],
+          steps: [
+            'Cuire le riz basmati puis égoutter.',
+            'Saisir le poulet à la poêle avec l’huile d’olive (6–8 min).',
+            'Assembler avec les brocolis et l’avocat tranché.'
+          ]
+        },
+        {
+          id: 'muscle-avoine-skyr',
+          goal: 'Prise de muscle',
+          title: 'Porridge Protéiné Avoine, Skyr & Banane',
+          macros: '≈ 560 kcal • 36g protéines • 74g glucides • 12g lipides',
+          ingredients: [
+            '80 g de flocons d’avoine',
+            '250 ml de lait ou boisson végétale',
+            '250 g de skyr ou fromage blanc 0–3%',
+            '1 banane + 1 c. à soupe de purée d’amande'
+          ],
+          steps: [
+            'Chauffer les flocons d’avoine avec le lait à feu doux 4–5 min.',
+            'Mélanger le skyr hors du feu pour garder l’onctuosité.',
+            'Ajouter la banane et la purée d’amande.'
+          ]
+        },
+        {
+          id: 'seche-saumon-patate',
+          goal: 'Sèche saine',
+          title: 'Saumon Grillé, Patate Douce & Épinards',
+          macros: '≈ 490 kcal • 42g protéines • 38g glucides • 17g lipides',
+          ingredients: [
+            '150 g de pavé de saumon ou cabillaud',
+            '180 g de patate douce',
+            '120 g de pousses d’épinards frais',
+            '1 c. à café d’huile d’olive, citron, ail, aneth'
+          ],
+          steps: [
+            'Cuire la patate douce au four ou à la vapeur jusqu’à tendreté.',
+            'Faire tomber les épinards à la poêle avec une pointe d’ail.',
+            'Griller le poisson 3–4 min par face et arroser de citron.'
+          ]
+        },
+        {
+          id: 'seche-oeufs-courgette',
+          goal: 'Sèche saine',
+          title: 'Poêlée Œufs, Courgette & Pain Complet',
+          macros: '≈ 410 kcal • 38g protéines • 24g glucides • 16g lipides',
+          ingredients: [
+            '2 œufs entiers + 3 blancs d’œufs (ou 3 œufs + 150 g cottage cheese)',
+            '150 g de courgette en dés + tomates cerises',
+            '1 tranche de pain complet',
+            '1 c. à café d’huile d’olive, herbes, poivre'
+          ],
+          steps: [
+            'Faire revenir les courgettes avec l’huile d’olive 4–5 min.',
+            'Verser les œufs battus et brouiller doucement à feu doux.',
+            'Servir avec le pain complet et les tomates cerises.'
+          ]
+        }
+      ];
+
+      var DEFAULT_EXERCISES = [
+        // Haut du corps
+        {
+          id: 'hc-dev-couche',
+          category: 'haut-du-corps',
+          subGroup: 'Pectoraux',
+          name: 'DÉVELOPPÉ COUCHÉ MACHINE',
+          group: 'Haut du corps • Pectoraux',
+          unit: 'lbs',
+          current: 90,
+          step: 15,
+          stepLabel: '+15 lbs / palier'
+        },
+        {
+          id: 'hc-ecarte-pecs',
+          category: 'haut-du-corps',
+          subGroup: 'Pectoraux',
+          name: 'ÉCARTÉ PECS MACHINE',
+          group: 'Haut du corps • Pectoraux',
+          unit: 'lbs',
+          current: 70,
+          step: 10,
+          stepLabel: '+10 lbs / palier'
+        },
+        {
+          id: 'hc-elevation-laterale',
+          category: 'haut-du-corps',
+          subGroup: 'Épaules',
+          name: 'ÉLÉVATION LATÉRALE',
+          group: 'Haut du corps • Épaules',
+          unit: 'kg',
+          current: 8,
+          step: 2,
+          stepLabel: '+2 kg / palier'
+        },
+        {
+          id: 'hc-dev-epaules',
+          category: 'haut-du-corps',
+          subGroup: 'Épaules',
+          name: 'DÉVELOPPÉ ÉPAULES MACHINE',
+          group: 'Haut du corps • Épaules',
+          unit: 'lbs',
+          current: 70,
+          step: 15,
+          stepLabel: '+15 lbs / palier'
+        },
+        {
+          id: 'hc-curl-biceps',
+          category: 'haut-du-corps',
+          subGroup: 'Biceps',
+          name: 'CURL BICEPS POULIE',
+          group: 'Haut du corps • Biceps',
+          unit: 'lbs',
+          current: 50,
+          step: 10,
+          stepLabel: '+10 lbs / palier'
+        },
+        {
+          id: 'hc-triceps-poulie',
+          category: 'haut-du-corps',
+          subGroup: 'Triceps',
+          name: 'EXTENSION TRICEPS POULIE',
+          group: 'Haut du corps • Triceps',
+          unit: 'lbs',
+          current: 70,
+          step: 10,
+          stepLabel: '+10 lbs / palier'
+        },
+
+        // Dos
+        {
+          id: 'dos-tirage-vertical',
+          category: 'dos',
+          subGroup: 'Dos',
+          name: 'TIRAGE VERTICAL',
+          group: 'Dos • Grand dorsal',
+          unit: 'lbs',
+          current: 100,
+          step: 15,
+          stepLabel: '+15 lbs / palier'
+        },
+        {
+          id: 'dos-rowing-assis',
+          category: 'dos',
+          subGroup: 'Dos',
+          name: 'ROWING ASSIS MACHINE',
+          group: 'Dos • Épaisseur du dos',
+          unit: 'lbs',
+          current: 90,
+          step: 15,
+          stepLabel: '+15 lbs / palier'
+        },
+        {
+          id: 'dos-pullover',
+          category: 'dos',
+          subGroup: 'Dos',
+          name: 'PULL-OVER POULIE HAUTE',
+          group: 'Dos • Grand dorsal',
+          unit: 'lbs',
+          current: 60,
+          step: 10,
+          stepLabel: '+10 lbs / palier'
+        },
+
+        // Jambes
+        {
+          id: 'jambe-extension',
+          category: 'jambes',
+          subGroup: 'Jambes',
+          name: 'EXTENSION JAMBE',
+          group: 'Jambes • Leg Extension',
+          unit: 'kg',
+          current: 59,
+          step: 5,
+          stepLabel: '+5 kg / palier'
+        },
+        {
+          id: 'jambe-flexion',
+          category: 'jambes',
+          subGroup: 'Jambes',
+          name: 'FLEXION JAMBE',
+          group: 'Jambes • Leg curl',
+          unit: 'kg',
+          current: 32,
+          step: 5,
+          stepLabel: '+5 kg / palier'
+        },
+        {
+          id: 'jambe-abduction',
+          category: 'jambes',
+          subGroup: 'Jambes',
+          name: 'ABDUCTION',
+          group: 'Fessiers, Jambes • Hip Abductor',
+          unit: 'kg',
+          current: 39,
+          step: 5,
+          stepLabel: '+5 kg / palier'
+        },
+        {
+          id: 'jambe-adduction',
+          category: 'jambes',
+          subGroup: 'Jambes',
+          name: 'ADDUCTION',
+          group: 'Jambes • Hip Adductor',
+          unit: 'kg',
+          current: 45,
+          step: 5,
+          stepLabel: '+5 kg / palier'
+        },
+        {
+          id: 'jambe-presse',
+          category: 'jambes',
+          subGroup: 'Jambes',
+          name: 'PRESSE À JAMBES',
+          group: 'Fessiers, Jambes • Leg Press',
+          unit: 'kg',
+          current: 73,
+          step: 10,
+          stepLabel: '+10 kg / palier'
+        },
+        {
+          id: 'jambe-presse-m',
+          category: 'jambes',
+          subGroup: 'Jambes',
+          name: 'PRESSE À JAMBE, M',
+          group: 'Jambes • Leg Press',
+          unit: 'kg',
+          current: 52,
+          step: 10,
+          stepLabel: '+10 kg / palier'
+        },
+
+        // Abdos (10-lb increment conversion in kg)
+        {
+          id: 'abdos-crunch',
+          category: 'abdos',
+          subGroup: 'Abdos',
+          name: 'CRUNCH',
+          group: 'Abdos • Total Abdominal',
+          unit: 'ab_10lbs',
+          current: 0,
+          step: TEN_LBS_KG,
+          stepLabel: 'Paliers 10 lbs (≈ ' + TEN_LBS_KG + ' kg)'
+        },
+        {
+          id: 'abdos-vkr',
+          category: 'abdos',
+          subGroup: 'Abdos',
+          name: 'ABDOS, JAMBES TENDUES',
+          group: 'Abdos • Magnum VKR w/Chin',
+          unit: 'ab_10lbs',
+          current: 0,
+          step: TEN_LBS_KG,
+          stepLabel: 'Paliers 10 lbs (≈ ' + TEN_LBS_KG + ' kg)'
+        },
+        {
+          id: 'abdos-rotation-droite',
+          category: 'abdos',
+          subGroup: 'Abdos',
+          name: 'ROTATION, DROITE',
+          group: 'Abdos • Rotary Torso',
+          unit: 'ab_10lbs',
+          current: 0,
+          step: TEN_LBS_KG,
+          stepLabel: 'Paliers 10 lbs (≈ ' + TEN_LBS_KG + ' kg)'
+        },
+        {
+          id: 'abdos-rotation-gauche',
+          category: 'abdos',
+          subGroup: 'Abdos',
+          name: 'ROTATION, GAUCHE',
+          group: 'Abdos • Rotary Torso',
+          unit: 'ab_10lbs',
+          current: 0,
+          step: TEN_LBS_KG,
+          stepLabel: 'Paliers 10 lbs (≈ ' + TEN_LBS_KG + ' kg)'
+        }
+      ];
+
+      function cloneExercises() {
+        return DEFAULT_EXERCISES.map(function (item) {
+          return Object.assign({}, item);
+        });
+      }
+
+      var state = {
+        tab: 'accueil',
+        category: null,
+        upperSub: 'Tout',
+        theme: 'dark',
+        accent: 'green',
+        lastSaved: null,
+        exercises: cloneExercises(),
+        history: {},
+        snapshots: [],
+        personal: {
+          weightKg: 75,
+          heightCm: 178,
+          updatedAt: null,
+          logs: []
+        }
+      };
+
+      function lbsToKg(lbs) {
+        return Math.round(lbs * LBS_TO_KG);
+      }
+
+      function kgToLbs(kg) {
+        return Math.round(kg / LBS_TO_KG);
+      }
+
+      function getKgValue(ex) {
+        return ex.unit === 'lbs' ? lbsToKg(ex.current) : ex.current;
+      }
+
+      function nowTimeStr() {
+        var d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function todayDateStr() {
+        var d = new Date();
+        return String(d.getDate()).padStart(2, '0') + '/' +
+          String(d.getMonth() + 1).padStart(2, '0') + '/' +
+          d.getFullYear();
+      }
+
+      function hydrate(rawObj) {
+        if (!rawObj || typeof rawObj !== 'object') return;
+        if (['accueil', 'progression', 'suivi', 'alimentation'].indexOf(rawObj.tab) !== -1) {
+          state.tab = rawObj.tab;
+        }
+        if (typeof rawObj.category === 'string') {
+          var validCat = CATEGORIES.some(function (c) { return c.id === rawObj.category; });
+          state.category = validCat ? rawObj.category : null;
+        }
+        if (typeof rawObj.upperSub === 'string' && UPPER_SUBGROUPS.indexOf(rawObj.upperSub) !== -1) {
+          state.upperSub = rawObj.upperSub;
+        }
+        if (['dark', 'glass', 'light'].indexOf(rawObj.theme) !== -1) {
+          state.theme = rawObj.theme;
+        }
+        if (['green', 'blue', 'orange', 'purple', 'pink'].indexOf(rawObj.accent) !== -1) {
+          state.accent = rawObj.accent;
+        }
+        if (typeof rawObj.lastSaved === 'string') {
+          state.lastSaved = rawObj.lastSaved;
+        }
+        if (rawObj.history && typeof rawObj.history === 'object') {
+          state.history = rawObj.history;
+        }
+        if (Array.isArray(rawObj.snapshots)) {
+          state.snapshots = rawObj.snapshots.slice(0, 30);
+        }
+        if (rawObj.personal && typeof rawObj.personal === 'object') {
+          if (typeof rawObj.personal.weightKg === 'number' && !isNaN(rawObj.personal.weightKg) && rawObj.personal.weightKg > 0) {
+            state.personal.weightKg = rawObj.personal.weightKg;
+          }
+          if (typeof rawObj.personal.heightCm === 'number' && !isNaN(rawObj.personal.heightCm) && rawObj.personal.heightCm > 0) {
+            state.personal.heightCm = rawObj.personal.heightCm;
+          }
+          if (typeof rawObj.personal.updatedAt === 'string') {
+            state.personal.updatedAt = rawObj.personal.updatedAt;
+          }
+          if (Array.isArray(rawObj.personal.logs)) {
+            state.personal.logs = rawObj.personal.logs.slice(0, 30);
+          }
+        }
+        if (Array.isArray(rawObj.exercises) && rawObj.exercises.length > 0) {
+          var map = {};
+          rawObj.exercises.forEach(function (e) {
+            if (e && e.id) map[e.id] = e;
+          });
+          state.exercises = DEFAULT_EXERCISES.map(function (def) {
+            var saved = map[def.id];
+            var cur = (saved && typeof saved.current === 'number' && !isNaN(saved.current))
+              ? Math.max(0, saved.current)
+              : def.current;
+            return Object.assign({}, def, { current: cur });
+          });
+        }
+      }
+
+      function loadAll() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) hydrate(JSON.parse(raw));
+        } catch (err) {
+          // Safe fallback to defaults
+        }
+      }
+
+      var saveTimeout = null;
+      function setSaveIndicator(msg) {
+        var sub = document.getElementById('save-status');
+        var txt = document.getElementById('save-status-text');
+        if (!sub || !txt) return;
+        txt.textContent = msg;
+        sub.classList.add('just-saved');
+        clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(function () {
+          sub.classList.remove('just-saved');
+          txt.textContent = state.lastSaved
+            ? ('Enregistré à ' + state.lastSaved)
+            : 'Auto-sauvegarde active';
+        }, 2200);
+      }
+
+      function saveAll(customLabel) {
+        try {
+          state.lastSaved = nowTimeStr();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            tab: state.tab,
+            category: state.category,
+            upperSub: state.upperSub,
+            theme: state.theme,
+            accent: state.accent,
+            lastSaved: state.lastSaved,
+            exercises: state.exercises,
+            history: state.history,
+            snapshots: state.snapshots,
+            personal: state.personal
+          }));
+          setSaveIndicator(customLabel || ('Enregistré à ' + state.lastSaved));
+          return true;
+        } catch (err) {
+          setSaveIndicator('Sauvegarde locale indisponible');
+          return false;
+        }
+      }
+
+      function applyThemeAndAccent() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.setAttribute('data-accent', state.accent);
+
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          if (state.theme === 'light') metaTheme.setAttribute('content', '#f2f2f7');
+          else if (state.theme === 'glass') metaTheme.setAttribute('content', '#050508');
+          else metaTheme.setAttribute('content', '#000000');
+        }
+
+        document.querySelectorAll('[data-theme]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.theme === state.theme);
+        });
+        document.querySelectorAll('[data-accent]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.accent === state.accent);
+        });
+      }
+
+      function recordUndo(exId, prevValue) {
+        if (!Array.isArray(state.history[exId])) state.history[exId] = [];
+        state.history[exId].push(prevValue);
+        if (state.history[exId].length > 25) state.history[exId].shift();
+      }
+
+      function saveSnapshotForCategory(catId) {
+        var catObj = CATEGORIES.find(function (c) { return c.id === catId; });
+        var catLabel = catObj ? catObj.label : catId;
+        var items = state.exercises.filter(function (e) { return e.category === catId; });
+        var charges = {};
+        var totalKg = 0;
+
+        items.forEach(function (ex) {
+          charges[ex.id] = ex.current;
+          totalKg += getKgValue(ex);
+        });
+
+        var snap = {
+          id: 'snap-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          category: catId,
+          categoryLabel: catLabel,
+          time: todayDateStr() + ' • ' + nowTimeStr(),
+          totalKg: totalKg,
+          count: items.length,
+          charges: charges
+        };
+
+        state.snapshots.unshift(snap);
+        if (state.snapshots.length > 30) state.snapshots.pop();
+        saveAll('Mesures ' + catLabel + ' sauvegardées');
+        return snap;
+      }
+
+      function restoreSnapshotById(snapId) {
+        var snap = state.snapshots.find(function (s) { return s.id === snapId; });
+        if (!snap || !snap.charges) return false;
+        state.exercises.forEach(function (ex) {
+          if (Object.prototype.hasOwnProperty.call(snap.charges, ex.id)) {
+            recordUndo(ex.id, ex.current);
+            ex.current = snap.charges[ex.id];
+          }
+        });
+        saveAll('Restauré : ' + snap.categoryLabel);
+        return true;
+      }
+
+      var toastTimer = null;
+      function showToast(text) {
+        var toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 1900);
+      }
+
+      function syncNavButtons() {
+        document.querySelectorAll('[data-tab]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tab === state.tab);
+        });
+      }
+
+      function renderUpperSubfilters() {
+        var wrap = document.getElementById('upper-subfilters');
+        var bar = document.getElementById('upper-subfilter-bar');
+        var show = (state.tab === 'accueil' && state.category === 'haut-du-corps');
+
+        wrap.classList.toggle('visible', show);
+        if (!show) return;
+
+        bar.innerHTML = '';
+        UPPER_SUBGROUPS.forEach(function (sub) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-chip' + (state.upperSub === sub ? ' active' : '');
+          btn.textContent = sub;
+          btn.addEventListener('click', function () {
+            if (state.upperSub === sub) return;
+            state.upperSub = sub;
+            saveAll();
+            renderUpperSubfilters();
+            updateSummary(true);
+            renderCategoryView('haut-du-corps', null, true);
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function updateSummary(bump) {
+        var backBtn = document.getElementById('back-home-btn');
+        var titleEl = document.getElementById('top-title');
+        var sumLabel = document.getElementById('summary-label');
+        var sumVal = document.getElementById('summary-value');
+        var fill = document.getElementById('progress-fill');
+
+        if (state.tab === 'accueil') {
+          var catObj = CATEGORIES.find(function (c) { return c.id === state.category; });
+          if (!catObj) {
+            backBtn.style.display = 'none';
+            titleEl.textContent = 'Musculation';
+
+            var allKg = 0;
+            var allCap = 0;
+            state.exercises.forEach(function (ex) {
+              var k = getKgValue(ex);
+              allKg += k;
+              allCap += Math.max(k + ex.step * 2, 20);
+            });
+            sumLabel.textContent = '4 catégories • Charge totale';
+            sumVal.textContent = allKg + ' kg';
+            fill.style.width = (allCap > 0 ? Math.min(100, Math.round((allKg / allCap) * 100)) : 0) + '%';
+          } else {
+            backBtn.style.display = 'inline-flex';
+            titleEl.textContent = catObj.label;
+
+            var list = state.exercises.filter(function (ex) {
+              if (ex.category !== catObj.id) return false;
+              if (catObj.id === 'haut-du-corps' && state.upperSub !== 'Tout') {
+                return ex.subGroup === state.upperSub;
+              }
+              return true;
+            });
+
+            var catKg = 0;
+            var catCap = 0;
+            list.forEach(function (ex) {
+              var k = getKgValue(ex);
+              catKg += k;
+              catCap += Math.max(k + ex.step * 2, 20);
+            });
+
+            sumLabel.textContent = catObj.label + (catObj.id === 'haut-du-corps' && state.upperSub !== 'Tout' ? ' • ' + state.upperSub : '');
+            sumVal.textContent = catKg + ' kg';
+            fill.style.width = (catCap > 0 ? Math.min(100, Math.round((catKg / catCap) * 100)) : 0) + '%';
+          }
+        } else if (state.tab === 'progression') {
+          backBtn.style.display = 'none';
+          titleEl.textContent = 'Progression';
+          var total = 0;
+          state.exercises.forEach(function (ex) { total += getKgValue(ex); });
+          sumLabel.textContent = state.snapshots.length + ' instantané(s) • Charge cumulée';
+          sumVal.textContent = total + ' kg';
+          fill.style.width = '72%';
+        } else if (state.tab === 'suivi') {
+          backBtn.style.display = 'none';
+          titleEl.textContent = 'Suivi';
+          var hM = (state.personal.heightCm || 178) / 100;
+          var imc = (state.personal.weightKg / (hM * hM)).toFixed(1);
+          sumLabel.textContent = 'Taille ' + state.personal.heightCm + ' cm • IMC ' + imc;
+          sumVal.textContent = state.personal.weightKg + ' kg';
+          fill.style.width = Math.min(100, Math.max(15, Math.round((Number(imc) / 35) * 100))) + '%';
+        } else {
+          backBtn.style.display = 'none';
+          titleEl.textContent = 'Alimentation';
+          sumLabel.textContent = 'Prise de muscle & sèche saine';
+          sumVal.textContent = MEALS.length + ' recettes';
+          fill.style.width = '80%';
+        }
+
+        if (bump) {
+          sumVal.classList.remove('bump');
+          void sumVal.offsetWidth;
+          sumVal.classList.add('bump');
+        }
+      }
+
+      function categoryIcon(catId) {
+        if (catId === 'haut-du-corps') {
+          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5h11"></path><path d="M4 9.5v5"></path><path d="M20 9.5v5"></path><path d="M7 8v8"></path><path d="M17 8v8"></path></svg>';
+        }
+        if (catId === 'dos') {
+          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7l7 5 7-5"></path><path d="M6 15l6 4 6-4"></path></svg>';
+        }
+        if (catId === 'jambes') {
+          return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v7l-2 9"></path><path d="M16 4v7l2 9"></path><path d="M8 11h8"></path></svg>';
+        }
+        return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="4"></rect><line x1="6" y1="12" x2="18" y2="12"></line></svg>';
+      }
+
+      function renderHomeView(animate) {
+        var main = document.getElementById('main-content');
+        var wrap = document.createElement('div');
+        if (animate) wrap.className = 'view-enter';
+
+        var grid = document.createElement('div');
+        grid.className = 'cat-grid';
+
+        CATEGORIES.forEach(function (cat, idx) {
+          var sumKg = 0;
+          state.exercises.forEach(function (ex) {
+            if (ex.category === cat.id) sumKg += getKgValue(ex);
+          });
+
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'category-card';
+          card.style.animationDelay = (idx * 55) + 'ms';
+
+          card.innerHTML =
+            '<div class="cat-head">' +
+              '<span class="cat-icon">' + categoryIcon(cat.id) + '</span>' +
+              '<span class="cat-badge">' + sumKg + ' kg</span>' +
+            '</div>' +
+            '<div>' +
+              '<h2 class="cat-title">' + cat.label + '</h2>' +
+              '<p class="cat-desc">' + cat.desc + '</p>' +
+            '</div>';
+
+          card.addEventListener('click', function () {
+            state.category = cat.id;
+            if (cat.id !== 'haut-du-corps') state.upperSub = 'Tout';
+            saveAll();
+            renderUpperSubfilters();
+            updateSummary(true);
+            renderCategoryView(cat.id, null, true);
+          });
+
+          grid.appendChild(card);
+        });
+
+        wrap.appendChild(grid);
+
+        // Overview below the 4 categories
+        var overview = document.createElement('div');
+        overview.className = 'overview-stack';
+
+        var suiviBox = document.createElement('section');
+        suiviBox.className = 'panel-card';
+        suiviBox.innerHTML =
+          '<div class="panel-head">' +
+            '<h3 class="panel-title">Aperçu Suivi personnel</h3>' +
+            '<button type="button" class="pill-action" data-go-tab="suivi">Modifier</button>' +
+          '</div>' +
+          '<div class="stats-2col">' +
+            '<div class="stat-box">' +
+              '<span class="stat-box-label">Poids enregistré</span>' +
+              '<span class="stat-box-val">' + state.personal.weightKg + ' kg</span>' +
+            '</div>' +
+            '<div class="stat-box">' +
+              '<span class="stat-box-label">Taille enregistrée</span>' +
+              '<span class="stat-box-val">' + state.personal.heightCm + ' cm</span>' +
+            '</div>' +
+          '</div>';
+
+        var mealBox = document.createElement('section');
+        mealBox.className = 'panel-card';
+        mealBox.innerHTML =
+          '<div class="panel-head">' +
+            '<h3 class="panel-title">Alimentation du jour</h3>' +
+            '<button type="button" class="pill-action" data-go-tab="alimentation">Recettes</button>' +
+          '</div>' +
+          '<div class="meal-art-box">' + mealIllustrationSvg(MEALS[0].id) + '</div>' +
+          '<div style="font-size:14px;font-weight:700;">' + MEALS[0].title + '</div>' +
+          '<div style="font-size:12px;color:var(--muted);margin-top:3px;">' + MEALS[0].goal + ' • ' + MEALS[0].macros + '</div>';
+
+        overview.appendChild(suiviBox);
+        overview.appendChild(mealBox);
+        wrap.appendChild(overview);
+
+        main.innerHTML = '';
+        main.appendChild(wrap);
+
+        main.querySelectorAll('[data-go-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            switchTab(e.currentTarget.dataset.goTab);
+          });
+        });
+      }
+
+      function buildPresets(ex) {
+        var out = [];
+        for (var i = 1; i <= 3; i++) {
+          if (ex.unit === 'lbs') {
+            var nextLbs = ex.current + ex.step * i;
+            out.push({
+              value: nextLbs,
+              kgText: lbsToKg(nextLbs) + ' kg',
+              lbsText: nextLbs + ' lbs'
+            });
+          } else {
+            var nextKg = ex.current + ex.step * i;
+            out.push({
+              value: nextKg,
+              kgText: nextKg + ' kg',
+              lbsText: '≈ ' + kgToLbs(nextKg) + ' lbs'
+            });
+          }
+        }
+        return out;
+      }
+
+      function renderCategoryView(catId, highlightId, animate) {
+        var main = document.getElementById('main-content');
+        var list = state.exercises.filter(function (ex) {
+          if (ex.category !== catId) return false;
+          if (catId === 'haut-du-corps' && state.upperSub !== 'Tout') {
+            return ex.subGroup === state.upperSub;
+          }
+          return true;
+        });
+
+        var wrap = document.createElement('div');
+        if (animate) wrap.className = 'view-enter';
+
+        var stack = document.createElement('div');
+        stack.className = 'exercises-stack';
+
+        list.forEach(function (ex, idx) {
+          var card = document.createElement('article');
+          card.className = 'exercise-card' + (ex.id === highlightId ? ' pulse' : '');
+          card.style.animationDelay = Math.min(idx * 45, 220) + 'ms';
+
+          var kgVal = getKgValue(ex);
+          var lbsLabel = ex.unit === 'lbs' ? ('(' + ex.current + ' lbs)') : ('(≈ ' + kgToLbs(kgVal) + ' lbs)');
+
+          var abTenLbsBtns = '';
+          if (ex.unit === 'ab_10lbs') {
+            abTenLbsBtns =
+              '<button type="button" class="chip-btn accent" data-ten-lbs="-1" data-id="' + ex.id + '">−10 lbs</button>' +
+              '<button type="button" class="chip-btn accent" data-ten-lbs="1" data-id="' + ex.id + '">+10 lbs</button>';
+          }
+
+          var hasUndo = Array.isArray(state.history[ex.id]) && state.history[ex.id].length > 0;
+          var undoBtn = hasUndo
+            ? '<button type="button" class="chip-btn" data-undo="' + ex.id + '">− Retour</button>'
+            : '';
+
+          var presetsHtml = buildPresets(ex).map(function (p) {
+            return (
+              '<button type="button" class="preset-btn" data-preset-id="' + ex.id + '" data-preset-val="' + p.value + '">' +
+                '<span class="preset-kg">' + p.kgText + '</span>' +
+                '<span class="preset-lbs">' + p.lbsText + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          card.innerHTML =
+            '<div class="ex-top">' +
+              '<div>' +
+                '<h2 class="ex-name">' + ex.name + '</h2>' +
+                '<p class="ex-group">' + ex.group + '</p>' +
+              '</div>' +
+              '<span class="ex-badge">Actuel</span>' +
+            '</div>' +
+            '<div class="ex-weight-row">' +
+              '<div class="weight-readout">' +
+                '<span class="weight-kg">' + kgVal + ' kg</span>' +
+                '<span class="weight-lbs">' + lbsLabel + '</span>' +
+              '</div>' +
+              '<div class="ex-actions">' +
+                abTenLbsBtns +
+                undoBtn +
+              '</div>' +
+            '</div>' +
+            '<div class="divider"></div>' +
+            '<div class="presets-head">' +
+              '<h3 class="presets-title">Paliers rapides</h3>' +
+              '<span class="presets-step">' + ex.stepLabel + '</span>' +
+            '</div>' +
+            '<div class="presets-grid">' + presetsHtml + '</div>';
+
+          stack.appendChild(card);
+        });
+
+        wrap.appendChild(stack);
+
+        // Mandatory save button at bottom of each category section
+        var catObj = CATEGORIES.find(function (c) { return c.id === catId; });
+        var catName = catObj ? catObj.label : catId;
+        var lastSnap = state.snapshots.find(function (s) { return s.category === catId; });
+        var noteText = lastSnap
+          ? ('Dernier instantané : ' + lastSnap.time + ' (' + lastSnap.totalKg + ' kg)')
+          : 'Enregistre un instantané horodaté de ' + catName + ' dans l’historique';
+
+        var saveBox = document.createElement('div');
+        saveBox.className = 'save-section-box';
+        saveBox.innerHTML =
+          '<button id="save-category-measures-btn" class="save-section-btn" type="button">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>' +
+              '<polyline points="17 21 17 13 7 13 7 21"></polyline>' +
+              '<polyline points="7 3 7 8 15 8"></polyline>' +
+            '</svg>' +
+            '<span>Sauvegarder les nouvelles mesures</span>' +
+          '</button>' +
+          '<p id="category-save-note" class="save-section-note">' + noteText + '</p>';
+
+        wrap.appendChild(saveBox);
+        main.innerHTML = '';
+        main.appendChild(wrap);
+
+        // Bind preset selection
+        main.querySelectorAll('[data-preset-id]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            var id = e.currentTarget.dataset.presetId;
+            var val = Number(e.currentTarget.dataset.presetVal);
+            var ex = state.exercises.find(function (item) { return item.id === id; });
+            if (!ex) return;
+            recordUndo(id, ex.current);
+            ex.current = val;
+            saveAll();
+            updateSummary(true);
+            renderCategoryView(catId, id, false);
+            showToast('Charge mise à jour : ' + getKgValue(ex) + ' kg');
+          });
+        });
+
+        // Bind 10-lb step buttons for abs
+        main.querySelectorAll('[data-ten-lbs]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            var id = e.currentTarget.dataset.id;
+            var dir = Number(e.currentTarget.dataset.tenLbs);
+            var ex = state.exercises.find(function (item) { return item.id === id; });
+            if (!ex) return;
+            var curLbs = kgToLbs(ex.current);
+            var nextLbs = Math.max(0, (Math.round(curLbs / 10) * 10) + dir * 10);
+            var nextKg = nextLbs === 0 ? 0 : lbsToKg(nextLbs);
+            recordUndo(id, ex.current);
+            ex.current = nextKg;
+            saveAll();
+            updateSummary(true);
+            renderCategoryView(catId, id, false);
+            showToast((dir > 0 ? '+10 lbs' : '−10 lbs') + ' → ' + nextKg + ' kg (' + nextLbs + ' lbs)');
+          });
+        });
+
+        // Bind undo button
+        main.querySelectorAll('[data-undo]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            var id = e.currentTarget.dataset.undo;
+            var ex = state.exercises.find(function (item) { return item.id === id; });
+            if (!ex || !Array.isArray(state.history[id]) || state.history[id].length === 0) return;
+            ex.current = state.history[id].pop();
+            saveAll();
+            updateSummary(true);
+            renderCategoryView(catId, id, false);
+            showToast('Dernière modification annulée');
+          });
+        });
+
+        // Bind save section button
+        var saveCatBtn = document.getElementById('save-category-measures-btn');
+        if (saveCatBtn) {
+          saveCatBtn.addEventListener('click', function () {
+            var snap = saveSnapshotForCategory(catId);
+            var noteEl = document.getElementById('category-save-note');
+            if (noteEl) {
+              noteEl.textContent = 'Dernier instantané : ' + snap.time + ' (' + snap.totalKg + ' kg)';
+            }
+            updateSummary(true);
+            showToast('Nouvelles mesures enregistrées (' + catName + ')');
+          });
+        }
+      }
+
+      function renderProgressionView(animate) {
+        var main = document.getElementById('main-content');
+        var wrap = document.createElement('div');
+        if (animate) wrap.className = 'view-enter';
+
+        // Saved snapshots history with restore
+        var snapCard = document.createElement('section');
+        snapCard.className = 'panel-card';
+        snapCard.style.marginBottom = '14px';
+
+        var snapHtml = '';
+        if (state.snapshots.length === 0) {
+          snapHtml = '<p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Aucun instantané sauvegardé pour le moment. Utilise « Sauvegarder les nouvelles mesures » en bas d’une catégorie.</p>';
+        } else {
+          snapHtml = '<div class="snap-list">' + state.snapshots.map(function (s) {
+            return (
+              '<div class="snap-item">' +
+                '<div>' +
+                  '<div style="font-size:13.5px;font-weight:700;">' + s.categoryLabel + ' • ' + s.totalKg + ' kg</div>' +
+                  '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">' + s.time + ' • ' + s.count + ' exercices</div>' +
+                '</div>' +
+                '<button type="button" class="restore-btn" data-restore-id="' + s.id + '">Restaurer</button>' +
+              '</div>'
+            );
+          }).join('') + '</div>';
+        }
+
+        snapCard.innerHTML = '<h2 class="panel-title">Historique des instantanés</h2>' + snapHtml;
+        wrap.appendChild(snapCard);
+
+        // Current charges per exercise
+        var list = document.createElement('div');
+        list.className = 'prog-list';
+        state.exercises.forEach(function (ex) {
+          var kgVal = getKgValue(ex);
+          var lbsText = ex.unit === 'lbs' ? (ex.current + ' lbs') : ('≈ ' + kgToLbs(kgVal) + ' lbs');
+          var row = document.createElement('article');
+          row.className = 'prog-row';
+          row.innerHTML =
+            '<div>' +
+              '<h3 class="prog-title">' + ex.name + '</h3>' +
+              '<p class="prog-sub">' + ex.group + '</p>' +
+            '</div>' +
+            '<div class="prog-val">' +
+              '<span class="prog-kg">' + kgVal + ' kg</span>' +
+              '<span class="prog-lbs">' + lbsText + '</span>' +
+            '</div>';
+          list.appendChild(row);
+        });
+
+        wrap.appendChild(list);
+        main.innerHTML = '';
+        main.appendChild(wrap);
+
+        main.querySelectorAll('[data-restore-id]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            var id = e.currentTarget.dataset.restoreId;
+            if (restoreSnapshotById(id)) {
+              updateSummary(true);
+              renderProgressionView(false);
+              showToast('Instantané restauré');
+            }
+          });
+        });
+      }
+
+      function commitPersonalDraft(addLogEntry) {
+        var wInput = document.getElementById('input-poids');
+        var hInput = document.getElementById('input-taille');
+        if (!wInput || !hInput) return false;
+
+        var wVal = parseFloat(wInput.value);
+        var hVal = parseFloat(hInput.value);
+        if (isNaN(wVal) || wVal < 25 || wVal > 300 || isNaN(hVal) || hVal < 100 || hVal > 250) {
+          return false;
+        }
+
+        var roundedW = Math.round(wVal * 10) / 10;
+        var roundedH = Math.round(hVal);
+        var changed = (roundedW !== state.personal.weightKg || roundedH !== state.personal.heightCm);
+
+        state.personal.weightKg = roundedW;
+        state.personal.heightCm = roundedH;
+        state.personal.updatedAt = todayDateStr() + ' • ' + nowTimeStr();
+
+        if (addLogEntry) {
+          state.personal.logs.unshift({
+            date: todayDateStr(),
+            weightKg: state.personal.weightKg,
+            heightCm: state.personal.heightCm
+          });
+          if (state.personal.logs.length > 30) state.personal.logs.pop();
+        }
+
+        if (changed || addLogEntry) {
+          saveAll(addLogEntry ? 'Poids & taille enregistrés' : 'Mesures synchronisées');
+        }
+        return true;
+      }
+
+      function renderSuiviView(animate) {
+        var main = document.getElementById('main-content');
+        var wrap = document.createElement('div');
+        if (animate) wrap.className = 'view-enter';
+
+        var card = document.createElement('section');
+        card.className = 'panel-card';
+
+        var confirmedText = state.personal.updatedAt
+          ? ('Enregistré : ' + state.personal.weightKg + ' kg • ' + state.personal.heightCm + ' cm (' + state.personal.updatedAt + ')')
+          : ('Enregistré : ' + state.personal.weightKg + ' kg • ' + state.personal.heightCm + ' cm');
+
+        var logsHtml = '';
+        if (!Array.isArray(state.personal.logs) || state.personal.logs.length === 0) {
+          logsHtml = '<p style="margin:8px 0 0;font-size:12.5px;color:var(--muted);">Aucun relevé enregistré.</p>';
+        } else {
+          logsHtml = '<div class="log-list">' + state.personal.logs.map(function (item, idx) {
+            return (
+              '<div class="log-item">' +
+                '<span style="color:var(--muted);font-size:12px;">' + item.date + '</span>' +
+                '<span style="font-weight:700;font-variant-numeric:tabular-nums;">' + item.weightKg + ' kg • ' + item.heightCm + ' cm</span>' +
+                '<button type="button" class="chip-btn" data-del-log="' + idx + '">Suppr.</button>' +
+              '</div>'
+            );
+          }).join('') + '</div>';
+        }
+
+        card.innerHTML =
+          '<h2 class="panel-title">Poids &amp; Taille</h2>' +
+          '<p style="margin:4px 0 0;font-size:12.5px;color:var(--muted);">Sauvegarde immédiate, sur fermeture et à chaque validation.</p>' +
+          '<div class="form-2col">' +
+            '<div>' +
+              '<label class="field-label" for="input-poids">Poids (kg)</label>' +
+              '<input id="input-poids" class="num-input" type="number" step="0.1" min="25" max="300" value="' + state.personal.weightKg + '" />' +
+            '</div>' +
+            '<div>' +
+              '<label class="field-label" for="input-taille">Taille (cm)</label>' +
+              '<input id="input-taille" class="num-input" type="number" step="1" min="100" max="250" value="' + state.personal.heightCm + '" />' +
+            '</div>' +
+          '</div>' +
+          '<div id="personal-persisted-banner" class="persisted-banner">' +
+            '<span id="personal-persisted-text">' + confirmedText + '</span>' +
+            '<span class="persisted-pill">Sauvegardé</span>' +
+          '</div>' +
+          '<button id="save-suivi-btn" class="primary-btn" type="button">Enregistrer mes mesures</button>' +
+          '<div style="margin-top:16px;">' +
+            '<h3 class="panel-title" style="font-size:14px;margin-bottom:8px;">Historique des relevés</h3>' +
+            logsHtml +
+          '</div>';
+
+        wrap.appendChild(card);
+        main.innerHTML = '';
+        main.appendChild(wrap);
+
+        var wInput = document.getElementById('input-poids');
+        var hInput = document.getElementById('input-taille');
+
+        if (wInput) {
+          wInput.addEventListener('change', function () {
+            if (commitPersonalDraft(false)) {
+              updateSummary(true);
+              renderSuiviView(false);
+              showToast('Poids enregistré : ' + state.personal.weightKg + ' kg');
+            }
+          });
+        }
+
+        if (hInput) {
+          hInput.addEventListener('change', function () {
+            if (commitPersonalDraft(false)) {
+              updateSummary(true);
+              renderSuiviView(false);
+              showToast('Taille enregistrée : ' + state.personal.heightCm + ' cm');
+            }
+          });
+        }
+
+        var saveBtn = document.getElementById('save-suivi-btn');
+        if (saveBtn) {
+          saveBtn.addEventListener('click', function () {
+            if (!commitPersonalDraft(true)) {
+              showToast('Vérifie le poids (25–300 kg) et la taille (100–250 cm)');
+              return;
+            }
+            updateSummary(true);
+            renderSuiviView(false);
+            showToast('Poids & taille enregistrés (' + state.personal.weightKg + ' kg • ' + state.personal.heightCm + ' cm)');
+          });
+        }
+
+        main.querySelectorAll('[data-del-log]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            var idx = Number(e.currentTarget.dataset.delLog);
+            if (!isNaN(idx) && idx >= 0 && idx < state.personal.logs.length) {
+              state.personal.logs.splice(idx, 1);
+              saveAll('Relevé supprimé');
+              updateSummary(false);
+              renderSuiviView(false);
+              showToast('Relevé supprimé');
+            }
+          });
+        });
+      }
+
+      function renderAlimentationView(animate) {
+        var main = document.getElementById('main-content');
+        var wrap = document.createElement('div');
+        if (animate) wrap.className = 'view-enter';
+
+        var stack = document.createElement('div');
+        stack.className = 'meals-list';
+
+        MEALS.forEach(function (meal, idx) {
+          var card = document.createElement('article');
+          card.className = 'meal-card';
+          card.style.animationDelay = (idx * 55) + 'ms';
+          card.innerHTML =
+            '<div class="meal-art-box">' + mealIllustrationSvg(meal.id) + '</div>' +
+            '<div class="meal-head">' +
+              '<h2 class="meal-title">' + meal.title + '</h2>' +
+              '<span class="meal-tag">' + meal.goal + '</span>' +
+            '</div>' +
+            '<p class="meal-macros">' + meal.macros + '</p>' +
+            '<h3 class="meal-sub">Aliments</h3>' +
+            '<ul class="meal-list">' + meal.ingredients.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>' +
+            '<h3 class="meal-sub">Préparation</h3>' +
+            '<ol class="meal-list">' + meal.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
+          stack.appendChild(card);
+        });
+
+        wrap.appendChild(stack);
+        main.innerHTML = '';
+        main.appendChild(wrap);
+      }
+
+      function renderCurrentView(animate) {
+        syncNavButtons();
+        renderUpperSubfilters();
+        updateSummary(false);
+
+        if (state.tab === 'progression') {
+          renderProgressionView(animate);
+        } else if (state.tab === 'suivi') {
+          renderSuiviView(animate);
+        } else if (state.tab === 'alimentation') {
+          renderAlimentationView(animate);
+        } else if (state.category) {
+          renderCategoryView(state.category, null, animate);
+        } else {
+          renderHomeView(animate);
+        }
+      }
+
+      function switchTab(nextTab) {
+        if (['accueil', 'progression', 'suivi', 'alimentation'].indexOf(nextTab) === -1) return;
+        if (state.tab === 'suivi') {
+          commitPersonalDraft(false);
+        }
+        state.tab = nextTab;
+        saveAll();
+        renderCurrentView(true);
+      }
+
+      function openSelectiveReset() {
+        var modal = document.getElementById('reset-modal');
+        var box = document.getElementById('reset-options');
+        if (!modal || !box) return;
+
+        var catHtml = CATEGORIES.map(function (c) {
+          var kg = 0;
+          state.exercises.forEach(function (ex) { if (ex.category === c.id) kg += getKgValue(ex); });
+          return (
+            '<label class="reset-row">' +
+              '<input type="checkbox" data-reset-cat="' + c.id + '" />' +
+              '<span>' + c.label + '</span>' +
+              '<span class="reset-meta">' + kg + ' kg</span>' +
+            '</label>'
+          );
+        }).join('');
+
+        var snapHtml = state.snapshots.length === 0
+          ? '<div style="font-size:12px;color:var(--muted);">Aucun instantané enregistré.</div>'
+          : state.snapshots.map(function (s) {
+              return (
+                '<label class="reset-row">' +
+                  '<input type="checkbox" data-reset-snap="' + s.id + '" />' +
+                  '<span>' + s.categoryLabel + ' • ' + s.totalKg + ' kg</span>' +
+                  '<span class="reset-meta">' + s.time + '</span>' +
+                '</label>'
+              );
+            }).join('');
+
+        box.innerHTML =
+          '<div class="reset-sec-title">Catégories</div>' +
+          '<div class="reset-list">' + catHtml + '</div>' +
+          '<div class="reset-sec-title">Historique des instantanés</div>' +
+          '<div class="reset-list">' + snapHtml + '</div>' +
+          '<div class="reset-sec-title">Suivi personnel</div>' +
+          '<div class="reset-list">' +
+            '<label class="reset-row">' +
+              '<input type="checkbox" data-reset-personal="1" />' +
+              '<span>Poids, taille &amp; relevés</span>' +
+              '<span class="reset-meta">' + state.personal.weightKg + ' kg • ' + state.personal.heightCm + ' cm</span>' +
+            '</label>' +
+          '</div>';
+
+        modal.classList.add('open');
+      }
+
+      function flushOnExit() {
+        if (state.tab === 'suivi') {
+          commitPersonalDraft(false);
+        }
+        saveAll();
+      }
+
+      function setupEvents() {
+        var backBtn = document.getElementById('back-home-btn');
+        if (backBtn) {
+          backBtn.addEventListener('click', function () {
+            state.category = null;
+            state.upperSub = 'Tout';
+            saveAll();
+            renderCurrentView(true);
+          });
+        }
+
+        document.querySelectorAll('[data-tab]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            switchTab(e.currentTarget.dataset.tab);
+          });
+        });
+
+        var resetModal = document.getElementById('reset-modal');
+        document.getElementById('reset-open-btn').addEventListener('click', openSelectiveReset);
+        document.getElementById('reset-cancel-btn').addEventListener('click', function () {
+          resetModal.classList.remove('open');
+        });
+        resetModal.addEventListener('click', function (e) {
+          if (e.target === resetModal) resetModal.classList.remove('open');
+        });
+
+        document.getElementById('reset-confirm-btn').addEventListener('click', function () {
+          var cats = [];
+          resetModal.querySelectorAll('[data-reset-cat]:checked').forEach(function (cb) {
+            cats.push(cb.dataset.resetCat);
+          });
+
+          var snaps = [];
+          resetModal.querySelectorAll('[data-reset-snap]:checked').forEach(function (cb) {
+            snaps.push(cb.dataset.resetSnap);
+          });
+
+          var resetPersonal = Boolean(resetModal.querySelector('[data-reset-personal]:checked'));
+
+          if (cats.length === 0 && snaps.length === 0 && !resetPersonal) {
+            showToast('Sélectionne au moins un élément');
+            return;
+          }
+
+          if (cats.length > 0) {
+            var defMap = {};
+            DEFAULT_EXERCISES.forEach(function (d) { defMap[d.id] = d; });
+            state.exercises.forEach(function (ex) {
+              if (cats.indexOf(ex.category) !== -1 && defMap[ex.id]) {
+                ex.current = defMap[ex.id].current;
+                delete state.history[ex.id];
+              }
+            });
+          }
+
+          if (snaps.length > 0) {
+            state.snapshots = state.snapshots.filter(function (s) {
+              return snaps.indexOf(s.id) === -1;
+            });
+          }
+
+          if (resetPersonal) {
+            state.personal.weightKg = 75;
+            state.personal.heightCm = 178;
+            state.personal.updatedAt = null;
+            state.personal.logs = [];
+          }
+
+          saveAll('Réinitialisation appliquée');
+          resetModal.classList.remove('open');
+          renderCurrentView(true);
+          showToast('Sélection réinitialisée');
+        });
+
+        var settingsModal = document.getElementById('settings-modal');
+        document.getElementById('settings-open-btn').addEventListener('click', function () {
+          applyThemeAndAccent();
+          settingsModal.classList.add('open');
+        });
+        document.getElementById('settings-close-btn').addEventListener('click', function () {
+          settingsModal.classList.remove('open');
+        });
+        settingsModal.addEventListener('click', function (e) {
+          if (e.target === settingsModal) settingsModal.classList.remove('open');
+        });
+
+        settingsModal.querySelectorAll('[data-theme]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.theme = btn.dataset.theme;
+            applyThemeAndAccent();
+            saveAll();
+          });
+        });
+
+        settingsModal.querySelectorAll('[data-accent]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.accent = btn.dataset.accent;
+            applyThemeAndAccent();
+            saveAll();
+          });
+        });
+
+        window.addEventListener('pagehide', flushOnExit);
+        window.addEventListener('beforeunload', flushOnExit);
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') {
+            flushOnExit();
+          }
+        });
+      }
+
+      loadAll();
+      applyThemeAndAccent();
+      setupEvents();
+      renderCurrentView(true);
+    })();
+  </script>
+</body>
+</html>
